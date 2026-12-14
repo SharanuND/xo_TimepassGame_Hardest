@@ -1,0 +1,195 @@
+:root {
+  --bg: #171a3a;
+  --cell: #2a2f63;
+  --cell-hover: #353b7a;
+  --text: #f3f1ff;
+  --muted: #a8abdc;
+  --x-color: #ff6f59;
+  --o-color: #6ee7c0;
+  --highlight: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 52px 16px 28px;
+  position: relative;
+}
+
+/* small credit in the top right corner */
+.credit {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 9vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--muted);
+  text-align: center;
+  max-width: 36ch;
+  line-height: 1.45;
+}
+
+/* scoreboard */
+.scoreboard {
+  display: flex;
+  gap: 10px;
+  width: min(92vw, 400px);
+}
+
+.scoreboard div {
+  flex: 1;
+  background: var(--cell);
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.scoreboard b {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.scoreboard span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.scoreboard .you b { color: var(--x-color); }
+.scoreboard .ai b { color: var(--o-color); }
+
+/* buttons */
+.side-picker,
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.side-picker button,
+.actions button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--cell-hover);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.side-picker button:hover,
+.actions button:hover {
+  background: var(--cell);
+}
+
+.side-picker button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+button:focus-visible,
+.cell:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+#status {
+  font-size: 1.2rem;
+  font-weight: 600;
+  min-height: 1.6em;
+  text-align: center;
+}
+
+/* game board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(92vw, 400px);
+  aspect-ratio: 1;
+}
+
+.cell {
+  background: var(--cell);
+  border: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s;
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--cell-hover);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell svg {
+  width: 62%;
+  height: 62%;
+}
+
+.cell.win {
+  background: #3d3463;
+  box-shadow: inset 0 0 0 3px var(--highlight);
+}
+
+/* X and O are drawn with a stroke animation */
+.mark {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw 0.35s ease-out forwards;
+}
+
+.mark.x { stroke: var(--x-color); }
+.mark.o { stroke: var(--o-color); }
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

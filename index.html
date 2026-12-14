@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XO - Impossible Level</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <p class="credit">Developed by Sharanu N Dibbadamani</p>
+
+  <h1>XO, impossible level</h1>
+  <p class="subtitle">The AI checks every possible move. The best you can do is draw.</p>
+
+  <div class="scoreboard">
+    <div class="you"><b id="score-you">0</b><span>You</span></div>
+    <div><b id="score-draw">0</b><span>Draws</span></div>
+    <div class="ai"><b id="score-ai">0</b><span>AI</span></div>
+  </div>
+
+  <div class="side-picker">
+    <button id="btn-x" aria-pressed="true">Play X (you start)</button>
+    <button id="btn-o" aria-pressed="false">Play O (AI starts)</button>
+  </div>
+
+  <p id="status" aria-live="polite"></p>
+  <div class="board" id="board"></div>
+
+  <div class="actions">
+    <button id="btn-new">New game</button>
+    <button id="btn-reset">Reset score</button>
+  </div>
+
+  <footer>I developed this game in Flutter.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
